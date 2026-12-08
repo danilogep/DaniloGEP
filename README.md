@@ -14,6 +14,61 @@ verificam e os limites da demonstração.
 
 ## Em destaque
 
+O **EFV Brasil é meu principal projeto**: uma aplicação em produção, com domínio próprio,
+que reúne desenvolvimento do modelo, API, interface e operação do sistema.
+
+### EFV Brasil — triagem de adulteração em numeração de motor
+
+[![No ar](https://img.shields.io/badge/no%20ar-efvbrasil.com.br-f0a500?style=flat-square)](https://efvbrasil.com.br)
+[![Código fechado](https://img.shields.io/badge/código-fechado-5a5a5a?style=flat-square&logo=github&logoColor=white)](#)
+[![PWA](https://img.shields.io/badge/formato-PWA%20instalável-5e35b1?style=flat-square)](https://efvbrasil.com.br)
+
+<a href="https://efvbrasil.com.br">
+  <img src="img/efv-brasil.png" alt="Página inicial do EFV Brasil, com um exemplo de resultado de análise" width="100%">
+</a>
+
+O maior sistema que construí, **em produção e com domínio próprio**. Um agente de
+fiscalização fotografa pelo celular a numeração gravada no bloco do motor de uma
+motocicleta e recebe, em segundos, uma triagem sobre a possibilidade de aquela gravação ter
+sido adulterada — para decidir **se o caso merece perícia**, nunca para substituí-la.
+
+**[efvbrasil.com.br](https://efvbrasil.com.br)** &nbsp;·&nbsp; API na versão 10.3,
+modelo na 18.2 &nbsp;·&nbsp; ~20 mil linhas &nbsp;·&nbsp; Python, PyTorch e scikit-learn em
+CPU
+
+**O produto é público; o código, não.** O valor da ferramenta está em reconhecer o que o
+falsificador não sabe que está errando, e publicar os critérios de decisão entregaria o
+manual de como contorná-los. É a única razão de o repositório ser privado — e é por isso
+que, aqui, eu falo de engenharia e não de método.
+
+- **Visão computacional e aprendizado de máquina em um só veredito.** OCR localiza cada
+  caractere, uma CNN julga a forma contra uma base de **182 templates tipográficos** do
+  fabricante, e um conjunto de classificadores pesa isso junto com medidas de textura e
+  geometria — 173 atributos em uma inferência que roda em CPU, para caber em deploy barato.
+- **Contrato de paridade entre o treino e a produção.** Os extratores de atributo do
+  back-end espelham o notebook de treino. Mudar um sem replicar no outro não quebra nada
+  visivelmente — só degrada o modelo em silêncio, que é o pior tipo de defeito. Um
+  *harness* de imagens-douradas compara as duas saídas e trava a divergência antes do deploy.
+- **A foto ruim é recusada antes de gastar inferência.** Foco, brilho, contraste e
+  resolução passam por um detector de qualidade: gravação fotografada contra o sol não vira
+  um palpite com cara de resultado.
+- **Segurança como requisito, não como remendo.** Senhas em bcrypt, sessão por token,
+  upload validado por *magic bytes* com teto de megapixels contra bomba de descompressão,
+  EXIF removido antes de persistir, limite de requisição por IP real atrás do proxy.
+- **A última iteração cortou o falso alarme à metade sem perder uma única detecção.** Em
+  triagem, falso positivo é tempo de agente e de cidadão parados na estrada — é o número
+  que passa a importar depois que a detecção já funciona.
+
+A interface entrega o resultado em linguagem direta e diz o que chamou atenção, em vez de
+um número sozinho. Acompanha um módulo de ensino dentro do próprio app, para treinar a
+análise visual de quem usa a ferramenta.
+
+`Python` `FastAPI` `PyTorch` `scikit-learn` `EasyOCR` `OpenCV` `PWA` `Docker`
+
+> Posso apresentar a arquitetura, o código e as decisões em uma conversa. É só pedir.
+
+---
+
 ### Conversa — chatbot e central de atendimento
 
 ![Caixa de atendimento do Conversa, com histórico, etapas e dados do contato](img/conversa-atendimento.jpg)
@@ -72,58 +127,6 @@ opcional de WhatsApp está implementado, mas não foi homologado com credenciais
 `React` `TypeScript` `Cloudflare Workers` `D1` `UI/UX`
 
 **[Experimentar o Brisa](https://brisa-climatizacao-danilogep.saltyvole1024.chatgpt.site)**
-
----
-
-### EFV Brasil — triagem de adulteração em numeração de motor
-
-[![No ar](https://img.shields.io/badge/no%20ar-efvbrasil.com.br-f0a500?style=flat-square)](https://efvbrasil.com.br)
-[![Código fechado](https://img.shields.io/badge/código-fechado-5a5a5a?style=flat-square&logo=github&logoColor=white)](#)
-[![PWA](https://img.shields.io/badge/formato-PWA%20instalável-5e35b1?style=flat-square)](https://efvbrasil.com.br)
-
-<a href="https://efvbrasil.com.br">
-  <img src="img/efv-brasil.png" alt="Página inicial do EFV Brasil, com um exemplo de resultado de análise" width="100%">
-</a>
-
-O maior sistema que construí, **em produção e com domínio próprio**. Um agente de
-fiscalização fotografa pelo celular a numeração gravada no bloco do motor de uma
-motocicleta e recebe, em segundos, uma triagem sobre a possibilidade de aquela gravação ter
-sido adulterada — para decidir **se o caso merece perícia**, nunca para substituí-la.
-
-**[efvbrasil.com.br](https://efvbrasil.com.br)** &nbsp;·&nbsp; API na versão 10.3,
-modelo na 18.2 &nbsp;·&nbsp; ~20 mil linhas &nbsp;·&nbsp; Python, PyTorch e scikit-learn em
-CPU
-
-**O produto é público; o código, não.** O valor da ferramenta está em reconhecer o que o
-falsificador não sabe que está errando, e publicar os critérios de decisão entregaria o
-manual de como contorná-los. É a única razão de o repositório ser privado — e é por isso
-que, aqui, eu falo de engenharia e não de método.
-
-- **Visão computacional e aprendizado de máquina em um só veredito.** OCR localiza cada
-  caractere, uma CNN julga a forma contra uma base de **182 templates tipográficos** do
-  fabricante, e um conjunto de classificadores pesa isso junto com medidas de textura e
-  geometria — 173 atributos em uma inferência que roda em CPU, para caber em deploy barato.
-- **Contrato de paridade entre o treino e a produção.** Os extratores de atributo do
-  back-end espelham o notebook de treino. Mudar um sem replicar no outro não quebra nada
-  visivelmente — só degrada o modelo em silêncio, que é o pior tipo de defeito. Um
-  *harness* de imagens-douradas compara as duas saídas e trava a divergência antes do deploy.
-- **A foto ruim é recusada antes de gastar inferência.** Foco, brilho, contraste e
-  resolução passam por um detector de qualidade: gravação fotografada contra o sol não vira
-  um palpite com cara de resultado.
-- **Segurança como requisito, não como remendo.** Senhas em bcrypt, sessão por token,
-  upload validado por *magic bytes* com teto de megapixels contra bomba de descompressão,
-  EXIF removido antes de persistir, limite de requisição por IP real atrás do proxy.
-- **A última iteração cortou o falso alarme à metade sem perder uma única detecção.** Em
-  triagem, falso positivo é tempo de agente e de cidadão parados na estrada — é o número
-  que passa a importar depois que a detecção já funciona.
-
-A interface entrega o resultado em linguagem direta e diz o que chamou atenção, em vez de
-um número sozinho. Acompanha um módulo de ensino dentro do próprio app, para treinar a
-análise visual de quem usa a ferramenta.
-
-`Python` `FastAPI` `PyTorch` `scikit-learn` `EasyOCR` `OpenCV` `PWA` `Docker`
-
-> Posso apresentar a arquitetura, o código e as decisões em uma conversa. É só pedir.
 
 ---
 
