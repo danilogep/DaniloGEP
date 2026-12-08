@@ -1,13 +1,11 @@
 # Danilo Evangelista
 
-### Eu entrego o sistema inteiro — e com o número que prova que ele funciona.
+### Sistemas web, automação de dados e APIs
 
-Back-end em **Python/FastAPI**, interface em **React/TypeScript**, banco modelado, suíte de
-testes, Docker e CI. Não paro no protótipo: o que está aberto aqui sobe com um comando, tem
-teste automatizado e traz a medição do que faz — inclusive quando a medição contraria o que
-eu esperava.
-
-**Um produto no ar, com domínio próprio** · **235 testes automatizados** · **CI verde em 5 repositórios**
+Desenvolvo aplicações com **Python/FastAPI, React/TypeScript e bancos de dados**.
+Meu portfólio reúne sistemas de gestão, importação e validação de planilhas, análise
+de dados e visão computacional. Cada projeto informa como executar, o que os testes
+verificam e os limites da demonstração.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-conversar-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/danilogep)
 [![Email](https://img.shields.io/badge/Email-danilo.gep@gmail.com-c14438?style=flat-square&logo=gmail&logoColor=white)](mailto:danilo.gep@gmail.com)
@@ -15,6 +13,67 @@ eu esperava.
 ---
 
 ## Em destaque
+
+### Conversa — chatbot e central de atendimento
+
+![Caixa de atendimento do Conversa, com histórico, etapas e dados do contato](img/conversa-atendimento.jpg)
+
+Demonstração independente de automação de atendimento para uma empresa fictícia.
+Permite testar FAQ por regras, coleta de orçamento com consentimento, transferência
+para uma pessoa e retomada explícita do bot. A central reúne busca, filtros, resposta
+manual, base editável e exportação de históricos e leads.
+
+- **Fluxo completo:** mensagem → identificação → resposta ou coleta → transferência.
+- **Controle humano:** assumir a conversa pausa efetivamente as respostas automáticas.
+- **Backend local:** FastAPI e SQLite, assinatura de webhooks, normalização de eventos
+  e proteção contra processamento duplicado, com payloads fictícios.
+- **Validação:** 13 testes JavaScript e 16 Python, com CI no GitHub e capturas reais.
+
+WhatsApp e Instagram são simulados na interface. O frontend estático não está ligado
+ao backend local; não há integração homologada com a Meta nem IA generativa conectada.
+A hospedagem demonstrativa permanece privada.
+
+`JavaScript` `Python` `FastAPI` `SQLite` `Webhooks` `GitHub Actions`
+
+**[Ver código, instalação e imagens](https://github.com/danilogep/conversa)** ·
+[Roteiro de demonstração](https://github.com/danilogep/conversa/blob/main/docs/roteiro-demo.md) ·
+[Testes automatizados](https://github.com/danilogep/conversa/actions)
+
+---
+
+### OpsPilot — de planilhas à gestão de clientes
+
+![Revisão de importação com linhas válidas, erros, duplicatas e download de pendências](img/opspilot-importacao.png)
+
+Sistema demonstrativo para organizar clientes, leads e renovações. Importa CSV/XLSX/XLS,
+permite revisar as colunas antes de gravar e exporta todas as linhas rejeitadas com o
+motivo para correção. Alterar o mapeamento invalida a validação anterior.
+
+- **Fluxo verificável:** upload → revisão → validação → download de pendências → confirmação.
+- **Dados e permissões:** clientes, indicadores, auditoria e papéis de acesso.
+- **Assistente com fontes:** o modo padrão usa um mock local determinístico; integrações
+  com provedores externos dependem de configuração. Dados de demonstração são sintéticos.
+
+`FastAPI` `SQLAlchemy` `React` `TypeScript` `PostgreSQL` `SQLite` `Docker`
+
+**[Experimentar a demonstração online](https://opspilot-demo-danilogep.saltyvole1024.chatgpt.site)** · [Código do sistema completo](https://github.com/danilogep/OpsPilot)
+
+A demonstração online foi adaptada para Workers/D1: CSV, indicadores, clientes, leads,
+renovações, documentos e chatbot com fontes. Cada visitante usa dados fictícios próprios.
+O sistema completo Python mantém os demais formatos e integrações.
+
+### Brisa — site comercial com atendimento digital
+
+Site de uma empresa fictícia de climatização, com experiência responsiva, catálogo de
+serviços, formulário persistente com protocolo, painel por sessão e chatbot de atendimento.
+O chat orienta a solicitação e pede consentimento antes de registrar os dados. O conector
+opcional de WhatsApp está implementado, mas não foi homologado com credenciais reais.
+
+`React` `TypeScript` `Cloudflare Workers` `D1` `UI/UX`
+
+**[Experimentar o Brisa](https://brisa-climatizacao-danilogep.saltyvole1024.chatgpt.site)**
+
+---
 
 ### EFV Brasil — triagem de adulteração em numeração de motor
 
@@ -92,27 +151,31 @@ por caracteres anatômicos que reordena o ranking com o que o perito vê na lupa
 
 ---
 
-### Otimização de banco medida, não afirmada
+### MySQL — pedidos idempotentes e preço histórico
 
 <a href="https://github.com/danilogep/Ecommerce-SQL-Database-Specialist">
-  <img src="https://raw.githubusercontent.com/danilogep/Ecommerce-SQL-Database-Specialist/main/img/diagrama_final.png" width="49%" align="right" alt="Diagrama EER do e-commerce">
+  <img src="https://raw.githubusercontent.com/danilogep/Ecommerce-SQL-Database-Specialist/main/docs/estudo-tecnico.png" width="49%" align="right" alt="Estudo técnico dos pedidos idempotentes, com cenário de concorrência e limites">
 </a>
 
-Modelagem completa de e-commerce em MySQL com **100 mil pedidos** de massa, e um benchmark
-que compara `EXPLAIN` e tempo antes e depois de cada índice.
+Uma requisição pode ser reenviada depois que o cliente perde a resposta. A rotina
+transacional associa uma chave ao conteúdo para devolver o mesmo pedido e impedir
+duplicação. Reutilizar a chave com outro conteúdo gera conflito.
 
-**Dois dos quatro índices não melhoraram nada — e o relatório diz isso.** Um era redundante:
-o InnoDB já indexava a chave estrangeira. O outro funcionava, mas o `SELECT *` obrigava a
-voltar à tabela, e o ganho sumia. A mesma coluna com `COUNT(*)` ficou **8× mais rápida**,
-porque aí a resposta cabe no índice.
+- **Concorrência:** oito chamadas simultâneas com a mesma chave criam um único pedido.
+- **Histórico:** o item guarda o preço da compra; reajustar o produto não muda um pedido
+  existente. Itens antigos mantêm preço desconhecido em NULL.
+- **Validação:** nove testes de integração com MySQL 8.4 real, cobrindo reenvio,
+  conflito, rollback e dados inválidos; execução automatizada no GitHub.
 
-- Rodado em dois ambientes diferentes: os tempos mudam, os planos de execução não
-- Subir a sequência do zero com volume real revelou **dois scripts quebrados** que passavam
-  com 3 linhas de teste — os dois corrigidos
+A rotina recebe um produto por chamada, sem reserva de estoque ou pagamento. O projeto
+também preserva o benchmark com massa de 100 mil pedidos, planos `EXPLAIN` e resultados
+de índices que trouxeram ganho ou não.
 
-`MySQL 8` `InnoDB` `índices B-Tree` `Docker Compose` `Python`
+`MySQL 8.4` `InnoDB` `Transações` `Docker` `Python` `pytest`
 
-**[→ Ver o benchmark](https://github.com/danilogep/Ecommerce-SQL-Database-Specialist/blob/main/docs/benchmark.md)**
+**[Ver o projeto](https://github.com/danilogep/Ecommerce-SQL-Database-Specialist)** ·
+[Contrato e testes](https://github.com/danilogep/Ecommerce-SQL-Database-Specialist/blob/main/docs/pedidos-idempotentes.md) ·
+[Benchmark de índices](https://github.com/danilogep/Ecommerce-SQL-Database-Specialist/blob/main/docs/benchmark.md)
 
 <br clear="right">
 
@@ -121,7 +184,7 @@ porque aí a resposta cabe no índice.
 ### ViaturaAPI — gestão de frota, do banco à tela
 
 <a href="https://github.com/danilogep/Viatura-API">
-  <img src="https://raw.githubusercontent.com/danilogep/viatura-frontend/main/img/02_frota.png" width="49%" align="right" alt="Tabela da frota no painel">
+  <img src="https://raw.githubusercontent.com/danilogep/Viatura-API/main/frontend/img/02_frota.png" width="49%" align="right" alt="Tabela da frota no painel">
 </a>
 
 Sistema completo de frota: **PostgreSQL + FastAPI + React 19**, os três subindo com
@@ -134,41 +197,53 @@ orçamentária — que é justamente o número que a baixa deveria reduzir.
 
 - A previsão de custo é agregada em SQL, não somada no cliente: a versão anterior somava a
   primeira página da listagem e subnotificava a partir de 100 veículos
-- [Interface em React/TypeScript](https://github.com/danilogep/viatura-frontend), servida
+- [Interface em React/TypeScript](https://github.com/danilogep/Viatura-API/tree/main/frontend), servida
   por nginx, com busca instantânea sobre a frota
 
 `FastAPI` `SQLAlchemy 2.0 async` `PostgreSQL` `React 19` `Docker`
 
-**[→ Ver a API](https://github.com/danilogep/Viatura-API)** · **[→ Ver a interface](https://github.com/danilogep/viatura-frontend)**
+**[→ Ver o sistema e a interface](https://github.com/danilogep/Viatura-API)**
 
 <br clear="right">
 
 ---
 
+## APIs e análise de dados
+
+| Projeto | Problema tratado | Implementação e validação |
+| :--- | :--- | :--- |
+| **[Store API — estoque concorrente](https://github.com/danilogep/TDD-Project-API-Store)** | Retiradas simultâneas não podem deixar o estoque negativo | Ajuste atômico no MongoDB, paginação limitada e validação de domínio. **46 testes** com banco real: 12 tentativas sobre saldo 5 resultam em cinco baixas aceitas e sete conflitos. [Evidências e limites](https://github.com/danilogep/TDD-Project-API-Store/blob/main/docs/evolucao-catalogo.md) |
+| **[Atlas Viário — Power BI e análise web](https://danilogep.github.io/dashboard-sinistros-transito-powerbi/)** | Comparar ocorrências e gravidade sem perder a origem dos números | Filtros, períodos comparáveis, ranking com mínimo de ocorrências e exportação CSV. Pipeline com hash da fonte: 132.615 linhas recebidas, 132.614 aceitas e uma em quarentena. **12 testes**. [Código e PBIX preservado](https://github.com/danilogep/dashboard-sinistros-transito-powerbi) |
+| **[Excel — qualidade e reconciliação](https://github.com/danilogep/Dashboard-Excel)** | Conferir a carga antes de interpretar o dashboard | Planilha complementar com filtros, SUMIFS, gráfico nativo, reconciliação e fonte identificada por SHA-256. **Nove testes** do pipeline; fórmulas e filtros conferidos no XLSX exportado. Dashboard original preservado |
+
+Os dois projetos de dados usam snapshots históricos da PRF, com períodos documentados;
+não são monitoramento em tempo real. A razão entre mortes e sinistros não mede risco
+por exposição ao tráfego. Os READMEs descrevem a atualização manual da planilha e os
+limites da camada web em relação ao PBIX. A API de estoque é uma demonstração local,
+sem autenticação ou idempotência nos ajustes.
+
 ## Mais projetos
 
 | Projeto | O que resolve | A prova |
 | :--- | :--- | :--- |
-| **[Store API com TDD](https://github.com/danilogep/TDD-Project-API-Store)** | CRUD em FastAPI + MongoDB escrito teste primeiro, ciclo Red-Green-Refactor | **33 testes, 100% de cobertura.** `pytest` sobe um MongoDB descartável em container — um comando, sem configurar nada |
-| **[ETL com IA generativa](https://github.com/danilogep/etl-sinistros-ia-generativa)** | Pipeline assíncrono que cruza dados abertos de sinistros e gera alertas por LLM | **US$ 0,022 por mil registros**, medido. Retry que distingue falha transitória de permanente, e modo offline de custo zero |
-| **[Dashboard de sinistros](https://danilogep.github.io/dashboard-sinistros-transito-powerbi/)** | Power BI sobre 59 mil ocorrências de trânsito | A madrugada tem **2,4× mais letalidade** que o pleno dia com 1/8 do volume. [Navegável no ar](https://danilogep.github.io/dashboard-sinistros-transito-powerbi/) |
+| **[ETL com IA generativa](https://github.com/danilogep/etl-sinistros-ia-generativa)** | Pipeline assíncrono que cruza dados abertos de sinistros e gera alertas por LLM | Frequência calculada por ponto de rodovia, com contagem, período e empate explícitos; processamento assíncrono e modo offline |
 | **[Oficina mecânica (SQL)](https://github.com/danilogep/Oficina-SQL-Database-Specialist)** | Modelagem que congela o preço praticado no momento da venda | Reajustar a tabela de preços não reescreve o histórico financeiro de nenhuma OS já fechada |
-| **[API bancária](https://github.com/danilogep/API-bancaria)** | API RESTful assíncrona com autenticação JWT | Integridade de transação e hash de senha |
 
 ---
 
 ## Como eu trabalho
 
-**Publico o resultado, mesmo quando ele contraria a tese.** O benchmark de índices acima
-mostra dois casos sem ganho nenhum. Era mais fácil apagar as duas linhas e mostrar só os
-8×. O relatório inteiro vale mais com elas.
+Começo pelo fluxo que o cliente precisa executar e pelas regras que podem causar
+prejuízo quando falham. No OpsPilot, por exemplo, mudar o mapeamento de uma planilha
+exige validar novamente antes de gravar os clientes.
 
-**Teste que precisa de banco instalado não é rodado por ninguém.** Em todos os projetos,
-`pytest` funciona em um clone novo: ou contra SQLite em memória, ou subindo o banco em
-container descartável. É o que mantém a suíte viva depois que o entusiasmo passa.
+Documento a instalação, os dados de demonstração e os testes necessários para
+reproduzir a entrega. Diferencio aplicação demonstrativa de integração homologada e
+uso em produção.
 
-**Número sem método é opinião.** Onde não há medição, está escrito `[MEDIR]` em vez de uma
-estimativa simpática — como na tabela de desempenho do XiloScan, que espera um treino.
+Apresento medições com o método e os limites. O benchmark de e-commerce inclui
+índices que não trouxeram ganho; o XiloScan identifica as métricas que ainda precisam
+ser medidas.
 
 ---
 
